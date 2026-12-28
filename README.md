@@ -1,0 +1,45 @@
+# Video Editing Studio
+
+A Codex toolbox for cutting footage, transcribing speech, animating captions and rendering vertical shorts. [Watch the six-second launch demo](examples/short-editing-test.mp4) or inspect the [caption overlay](examples/captions-verified.webm).
+
+## Setup on Linux x86-64
+
+Install Git, curl, Node.js 24 with npm, uv, a C++ compiler, make, FFmpeg 7 with ffprobe, Chromium, ImageMagick and librsvg2-bin. The browser also needs the usual Chromium system libraries. Allow several GB for dependencies and speech models.
+
+```bash
+bash setup.sh
+source ./activate
+bash tools/demo.sh
+```
+
+The demo creates a fresh directory in work/ and prints the final MP4 path. Run `source ./activate` in each new shell. The local FFmpeg wrapper uses software encoding when Intel hardware is unavailable. HyperFrames uses a dedicated headless Chromium binary and a local cache.
+
+To expose the skills to Codex, run the following from the checkout after setup. Existing skills are left untouched. Keep the checkout in place and start a new session.
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+for dir in "$PWD"/skills/*; do
+  target="$HOME/.agents/skills/$(basename "$dir")"
+  if [ ! -e "$target" ] && [ ! -L "$target" ]; then ln -s "$dir" "$target"; fi
+done
+```
+
+## Contents and tests
+
+- 20 primary skills from five projects, plus six HyperFrames integrations and Video Use. Setup extracts the talking-head skill from a pinned upstream guide. The other 26 top-level skill folders ship here.
+- [Soundtrack catalog](skills/short-editing/assets/music/tracks.json) with 16 locally generated instrumentals. Eight additional instrumentals replace the unavailable commercial songs. The template collection includes the [launch card](skills/short-editing/engine/templates/orbit.js), 337 Noto icons and their legacy aliases.
+- [Verification notes](TESTS.md) cover the original Cloud tests. Run `python tools/check.py` for the packaged assets and `python -m pytest -q skills/video-editing/tests` for the full editing suite.
+- [Upstream sources and revisions](SOURCES.md) and [license notices](licenses/). Each component retains its own terms.
+
+## Caption test
+
+Supply a local Source Han Sans TW Bold font. The generated HTML uses GSAP from jsDelivr. For offline rendering, copy the matching local GSAP file into the overlay assets and replace the script URL.
+
+```bash
+mkdir -p work
+python skills/chatgpt-short-video-editor/scripts/build_effects.py --captions examples/captions.json --duration 6 --out work/overlay --font /path/to/SourceHanSansTW-Bold.otf
+hyperframes lint work/overlay --json
+hyperframes render work/overlay --strict -w 1 -f 30 --format webm -o "$PWD/work/captions.webm"
+```
+
+Local editing works without social credentials. ElevenLabs dubbing and publishing require separate account configuration. Optional tools such as Treg and Agent Reach are described in the corresponding skill guides. Do not commit credentials, private footage or generated work directories.

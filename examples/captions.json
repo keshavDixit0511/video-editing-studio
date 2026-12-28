@@ -1,0 +1,29 @@
+{
+ "max_chars": 8.0,
+ "cards": [
+  {
+   "range": 0,
+   "text": "Andsomyfellow",
+   "start": 0.1,
+   "end": 1.437
+  },
+  {
+   "range": 0,
+   "text": "Americansasknot",
+   "start": 1.437,
+   "end": 3.65
+  },
+  {
+   "range": 0,
+   "text": "what",
+   "start": 4.01,
+   "end": 4.36
+  },
+  {
+   "range": 0,
+   "text": "your...",
+   "start": 5.41,
+   "end": 6.0
+  }
+ ]
+}

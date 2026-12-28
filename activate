@@ -1,0 +1,7 @@
+studio_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$studio_root/.venv/bin/activate" || return 1
+export PATH="$studio_root/node_modules/.bin:$studio_root/.runtime/bin:$PATH"
+export HYPERFRAMES_BROWSER_PATH="$studio_root/.runtime/browser/chromium"
+export HYPERFRAMES_CACHE_DIR="$studio_root/.runtime/hyperframes"
+export PUPPETEER_EXECUTABLE_PATH="${CHROME_PATH:-/usr/bin/chromium}"
+export WHISPER_MODEL="$studio_root/.runtime/ggml-large-v3-turbo-q5_0.bin"

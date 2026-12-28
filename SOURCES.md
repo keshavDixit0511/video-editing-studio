@@ -1,0 +1,13 @@
+# Upstream revisions
+
+- [maxazure/video-editing-skill](https://github.com/maxazure/video-editing-skill/tree/2a5fc0a7036088b1d40b47e19f70de9ff8804dd5)
+- [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills/tree/537c354e2429210a93b0dba8128624556362465a)
+- [Jaycheng1103/chatgpt-video-editing-skills](https://github.com/Jaycheng1103/chatgpt-video-editing-skills/tree/ca2c5260ad1eea70f1ce4a64a204a4f660bb4fb2)
+- [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/460e629b2ea5d05c994832a38bfd47029c813697)
+- [vizance/codex-talking-head-video-editor](https://github.com/vizance/codex-talking-head-video-editor/tree/02b52d2db5ab7235d4460b0e5844bcf397e75328)
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/574b5e3d3bbf526809d268a6728f9c5ce52e18bb)
+- [browser-use/video-use](https://github.com/browser-use/video-use/tree/43cfc566833548093455c9d4a46bd69913b7e552)
+
+The upstream video-editing README declares MIT. The talking-head guide is fetched at setup because the repository has no explicit license. The other projects retain their license notices in licenses/. Noto emoji come from Google Fonts under Apache 2.0. The generated PNGs are rasterizations of the supplied SVGs. Fonts and example assets retain their respective upstream terms.
+
+Local changes include inline caption cues and timeline initialization, restored icon aliases, generated instrumental tracks, a launch template, test exports and Linux tooling.

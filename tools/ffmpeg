@@ -1,0 +1,14 @@
+#!/bin/bash
+# Frame grid parses FFmpeg 7 showinfo formatting.
+for arg in "$@"; do [[ "$arg" == *showinfo* ]] && exec /usr/bin/ffmpeg "$@"; done
+# Translate old filter script syntax and use software encoding on this CPU-only host.
+args=()
+while (( $# )); do
+ case "$1" in
+ -filter_complex_script) args+=("-/filter_complex");;
+ -c:v) if [[ "$2" == h264_qsv && ! -e /dev/dri ]]; then args+=(-c:v libx264 -preset medium -crf 18); shift; if [[ "$2" == -global_quality ]]; then shift 2; fi; else args+=("$1"); fi;;
+ *) args+=("$1");;
+ esac
+ shift
+done
+exec "$(dirname "$0")/ffmpeg9" "${args[@]}"

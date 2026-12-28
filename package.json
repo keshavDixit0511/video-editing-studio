@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "deno": "^2.9.10",
+    "hyperframes": "^0.9.86",
+    "playwright-core": "^1.63.0",
+    "puppeteer": "^24.43.1"
+  }
+}

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+skills/talking-head-short-video/
+work/
+skills/video-use/uv.lock
