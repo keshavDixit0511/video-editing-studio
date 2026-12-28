@@ -11,3 +11,6 @@
 The upstream video-editing README declares MIT. The talking-head guide is fetched at setup because the repository has no explicit license. The other projects retain their license notices in licenses/. Noto emoji come from Google Fonts under Apache 2.0. The generated PNGs are rasterizations of the supplied SVGs. Fonts and example assets retain their respective upstream terms.
 
 Local changes include inline caption cues and timeline initialization, restored icon aliases, generated instrumental tracks, a launch template, test exports and Linux tooling.
+
+- [MotionSites Web Builder](https://github.com/Motionsites-AI/claude-skill/tree/325d8ba22464cd21de405968d17f7bf1e4ab22ac) • See licenses/motionsites.txt. Quoted the Walk-In description for valid YAML and added installed Chromium discovery in shoot.py. The restricted examples and media are excluded.
+- [OpenMotion](https://github.com/nexu-io/openmotion/tree/9f0202d79525284e1bcec3d5465b6d14eefe70b1) • Apache 2.0. Six selected skill folders.

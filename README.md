@@ -26,7 +26,7 @@ done
 
 ## Contents and tests
 
-- 20 primary skills from five projects, plus six HyperFrames integrations and Video Use. Setup extracts the talking-head skill from a pinned upstream guide. The other 26 top-level skill folders ship here.
+- 20 primary skills from five projects, plus six HyperFrames integrations, Video Use, four MotionSites skills and six OpenMotion skills. Setup extracts the talking-head skill from a pinned upstream guide. The other 36 top-level skill folders ship here.
 - [Soundtrack catalog](skills/short-editing/assets/music/tracks.json) with 16 locally generated instrumentals. Eight additional instrumentals replace the unavailable commercial songs. The template collection includes the [launch card](skills/short-editing/engine/templates/orbit.js), 337 Noto icons and their legacy aliases.
 - [Verification notes](TESTS.md) cover the original Cloud tests. Run `python tools/check.py` for the packaged assets and `python -m pytest -q skills/video-editing/tests` for the full editing suite.
 - [Upstream sources and revisions](SOURCES.md) and [license notices](licenses/). Each component retains its own terms.
@@ -43,3 +43,11 @@ hyperframes render work/overlay --strict -w 1 -f 30 --format webm -o "$PWD/work/
 ```
 
 Local editing works without social credentials. ElevenLabs dubbing and publishing require separate account configuration. Optional tools such as Treg and Agent Reach are described in the corresponding skill guides. Do not commit credentials, private footage or generated work directories.
+
+## MotionSites and OpenMotion
+
+MotionSites includes the web builder, 3D builder, cinematic scroll and walk-in workflows. Setup downloads the web builder’s restricted example prompts and media directly from the pinned publisher revision. Keep those folders out of Git. See [the license](licenses/motionsites.txt).
+
+OpenMotion includes its entry skill, direction, production, reference analysis, template extraction and template rendering. The local analysis scripts run without cloud login. For hosted tools, inspect `codex mcp list` first. If no OpenMotion entry exists, register it with `codex mcp add openmotion --url https://apps.open-design.ai/mcp`. If prompted, complete OAuth. Otherwise use `codex mcp login openmotion` and restart Codex. Do not commit credentials.
+
+Run `python tools/test-motion.py` after setup and activation. It analyzes the sample video and runs the MotionSites screenshot tool against a temporary local page in desktop and mobile Chromium.

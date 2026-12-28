@@ -8,7 +8,7 @@ import yaml
 root = Path(__file__).resolve().parents[1]
 skills = root / 'skills'
 files = list(skills.glob('*/SKILL.md'))
-assert len(files) == 27, 'Run setup.sh to install all 27 skills'
+assert len(files) == 37, 'Run setup.sh to install all 37 skills'
 for path in files:
     metadata = yaml.safe_load(path.read_text().split('---',2)[1])
     assert metadata['name'] and metadata['description'], path
@@ -27,4 +27,4 @@ for icon in icons:
 for path in (root/'examples').glob('*.*'):
     if path.suffix in ('.mp4','.webm'):
         subprocess.run(['ffmpeg','-v','error','-xerror','-i',path,'-f','null','-'],check=True)
-print('27 skills, 16 tracks, 337 icon pairs and example decodes passed')
+print('37 skills, 16 tracks, 337 icon pairs and example decodes passed')

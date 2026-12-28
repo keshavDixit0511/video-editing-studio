@@ -40,3 +40,7 @@ I initialized the animation timeline in the generated test HTML and used local c
 
 The stall reproduced with system Chromium 156. The native CLI succeeded with the dedicated Chromium 158 headless shell at 6 and 30 fps. The six-second transparent WebM contains all 180 expected frames at 1080 × 1920. Decoded alpha transitions matched the caption schedule within one frame. The composited H.264 MP4 retained the source rate of 25 fps and six seconds of AAC audio. Both streams decoded without errors. The updated caption track passed strict rendering. All 180 decoded frames including alpha matched the earlier render exactly.
 
+
+## Motion integration checks
+
+The expanded inventory contains 37 top-level skills after setup. MotionSites loaded two local stills in the scroll fallback and checked the stage interpolation helper at desktop and mobile widths. The screenshot report showed no failed requests, overflow, broken images or console errors. OpenMotion measured frames at 0.5, 2 and 4 seconds of the launch demo. These checks exclude hosted generation, OAuth, WebCodecs streaming and full 3D rendering.

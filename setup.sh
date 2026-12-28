@@ -15,6 +15,7 @@ ln -sfn "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" .r
 install -m755 tools/ffmpeg .runtime/bin/ffmpeg
 (cd tools && TMPDIR="$studio_root/.runtime/browser" node --input-type=module -e "import c from '@sparticuz/chromium'; await c.executablePath()")
 python tools/talking-head.py
+bash tools/motionsites-assets.sh
 uv sync --project skills/video-use
 if ! command -v whisper-cli >/dev/null; then
   test -d .runtime/whisper || git clone --depth 1 --branch v1.8.2 https://github.com/ggml-org/whisper.cpp.git .runtime/whisper
