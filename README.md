@@ -2,6 +2,12 @@
 
 A Codex toolbox for cutting footage, transcribing speech, animating captions and rendering vertical shorts. [Watch the six-second launch demo](examples/short-editing-test.mp4) or inspect the [caption overlay](examples/captions-verified.webm).
 
+## Animated titles
+
+[Browse nine editable presets](templates/type/README.md) · [Watch the motion preview](templates/type/preview.mp4)
+
+![Title styles](templates/type/gallery.png)
+
 ## Setup on Linux x86-64
 
 Install Git, curl, Node.js 24 with npm, uv, a C++ compiler, make, FFmpeg 7 with ffprobe, Chromium, ImageMagick and librsvg2-bin. The browser also needs the usual Chromium system libraries. Allow several GB for dependencies and speech models.

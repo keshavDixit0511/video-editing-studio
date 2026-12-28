@@ -1,0 +1,11 @@
+{
+  "editorial": ["InstrumentSerif-Italic", "GeistMono", "#fff1d4", "#ffad74", "#291527", "Monsoon", "FIELD NOTES   /   01"],
+  "race": ["ArchivoBlack", "JetBrainsMono", "#deff39", "#ff5629", "#111823", "FULL SEND", "TRAIL CLUB   06"],
+  "bubble": ["BowlbyOneSC", "Poppins-SemiBold", "#ffbde2", "#fff3c0", "#462269", "DAY OFF", "just us"],
+  "neon": ["ArchivoBlack", "GeistMono", "#c5fff9", "#06e4fe", "#100831", "AFTERGLOW", "02 : 17  AM"],
+  "ticket": ["JetBrainsMono", "ArchivoBlack", "#132c34", "#ffb83c", "#17343c", "ONE WAY", "BOM   >   GOI"],
+  "echo": ["ArchivoBlack", "GeistMono", "#ffefe3", "#ff643d", "#48151c", "GO WILD", "OUT OF OFFICE"],
+  "film": ["PlayfairDisplay-Italic", "DMSans", "#fffbe3", "#d3e4af", "#182c25", "Still here", "A SHORT FILM"],
+  "orbit": ["InstrumentSerif-Regular", "JetBrainsMono", "#fff5e4", "#ffc937", "#29235a", "Free spirit", "IN MOTION"],
+  "cutout": ["BowlbyOneSC", "IBMPlexSans-Italic-var", "#192d37", "#8df9be", "#ff7458", "GET LOST", "somewhere new"]
+}
