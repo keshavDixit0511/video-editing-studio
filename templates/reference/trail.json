@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "fps": 30,
+  "grade": 0.25,
+  "rhythm": {
+    "bpm": 132,
+    "seconds": [
+      0.427,
+      0.882,
+      1.336,
+      1.791,
+      2.245,
+      2.7,
+      3.155,
+      3.609,
+      4.064,
+      4.518,
+      4.973,
+      5.427,
+      5.882,
+      6.336,
+      6.791,
+      7.245,
+      7.7,
+      8.155,
+      8.609,
+      9.064,
+      9.518,
+      9.973,
+      10.427,
+      10.882,
+      11.336,
+      11.791,
+      12.245,
+      12.7,
+      13.155,
+      13.609,
+      14.064,
+      14.518,
+      14.973,
+      15.427,
+      15.882,
+      16.336,
+      16.791,
+      17.245,
+      17.7,
+      18.155,
+      18.609,
+      19.064,
+      19.518,
+      19.973,
+      20.427,
+      20.882,
+      21.336,
+      21.791,
+      22.245,
+      22.7,
+      23.155,
+      23.609,
+      24.064,
+      24.518,
+      24.973,
+      25.427,
+      25.882,
+      26.336,
+      26.791,
+      27.245,
+      27.7,
+      28.155,
+      28.609,
+      29.064,
+      29.518,
+      29.973
+    ],
+    "phase_adjusted": true
+  },
+  "slots": [
+    {
+      "start": 0,
+      "end": 55,
+      "dissolve": 0,
+      "mean_bgr": [
+        128.0,
+        127.16,
+        121.91
+      ],
+      "zoom": 1.03,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "race",
+          "kicker": "ONE",
+          "text": "DAY...",
+          "y": 0.265,
+          "colors": [
+            "#fa592c",
+            "#153b43",
+            "#183b3a"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 55,
+      "end": 124,
+      "dissolve": 6,
+      "mean_bgr": [
+        143.58,
+        139.33,
+        118.09
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "editorial",
+          "kicker": "WE\u2019LL",
+          "text": "miss this.",
+          "y": 0.305,
+          "colors": [
+            "#103441",
+            "#163840",
+            "#173040"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 124,
+      "end": 177,
+      "dissolve": 0,
+      "mean_bgr": [
+        36.34,
+        65.58,
+        90.47
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "neon",
+          "kicker": "THE LATE",
+          "text": "NIGHTS.",
+          "y": 0.76,
+          "colors": [
+            "#fff5d2",
+            "#ffcb51",
+            "#193447"
+          ],
+          "small": "Poppins-SemiBold",
+          "scale": 0.91
+        }
+      ]
+    },
+    {
+      "start": 177,
+      "end": 273,
+      "dissolve": 0,
+      "mean_bgr": [
+        98.09,
+        109.35,
+        97.3
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "race",
+          "kicker": "THE ENDLESS",
+          "text": "ROADS.",
+          "y": 0.245,
+          "colors": [
+            "#103441",
+            "#d44c24",
+            "#173040"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 273,
+      "end": 424,
+      "dissolve": 0,
+      "mean_bgr": [
+        75.25,
+        101.39,
+        89.69
+      ],
+      "zoom": 1.03,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "cutout",
+          "kicker": "The little",
+          "text": "THINGS.",
+          "y": 0.65,
+          "colors": [
+            "#13312d",
+            "#ffe582",
+            "#ff6651"
+          ],
+          "small": "Poppins-SemiBold",
+          "out": 0.36
+        },
+        {
+          "enabled": true,
+          "style": "locator",
+          "kicker": "THE UNEXPECTED",
+          "text": "STOPS.",
+          "y": 0.69,
+          "colors": [
+            "#fffada",
+            "#ffcd55",
+            "#103425"
+          ],
+          "in": 0.36
+        }
+      ]
+    },
+    {
+      "start": 424,
+      "end": 476,
+      "dissolve": 6,
+      "mean_bgr": [
+        120.46,
+        139.02,
+        121.97
+      ],
+      "zoom": 1,
+      "titles": []
+    },
+    {
+      "start": 476,
+      "end": 545,
+      "dissolve": 6,
+      "mean_bgr": [
+        131.61,
+        131.32,
+        127.54
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "film",
+          "kicker": "AND",
+          "text": "Somehow...",
+          "y": 0.178,
+          "colors": [
+            "#103441",
+            "#d44c24",
+            "#173040"
+          ],
+          "small": "Poppins-SemiBold",
+          "x": 0.385,
+          "scale": 0.74
+        }
+      ]
+    },
+    {
+      "start": 545,
+      "end": 586,
+      "dissolve": 0,
+      "mean_bgr": [
+        124.92,
+        139.04,
+        117.78
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "echo",
+          "kicker": "WE HAD",
+          "text": "EVERYTHING.",
+          "y": 0.3,
+          "colors": [
+            "#103441",
+            "#d44c24",
+            "#173040"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 586,
+      "end": 654,
+      "dissolve": 0,
+      "mean_bgr": [
+        144.04,
+        146.41,
+        122.83
+      ],
+      "zoom": 1,
+      "titles": []
+    },
+    {
+      "start": 654,
+      "end": 777,
+      "dissolve": 6,
+      "mean_bgr": [
+        131.61,
+        130.82,
+        128.94
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "orbit",
+          "kicker": "NO WORRIES.",
+          "text": "Just us.",
+          "y": 0.615,
+          "colors": [
+            "#fff5d2",
+            "#ffcb51",
+            "#193447"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 777,
+      "end": 817,
+      "dissolve": 0,
+      "mean_bgr": [
+        112.44,
+        116.59,
+        101.81
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "race",
+          "kicker": "TAKE THAT",
+          "text": "TRIP.",
+          "y": 0.65,
+          "colors": [
+            "#fff5d2",
+            "#ffcb51",
+            "#193447"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    },
+    {
+      "start": 817,
+      "end": 900,
+      "dissolve": 6,
+      "mean_bgr": [
+        96.52,
+        97.21,
+        84.94
+      ],
+      "zoom": 1,
+      "titles": [
+        {
+          "enabled": true,
+          "style": "film",
+          "kicker": "BEFORE LIFE",
+          "text": "gets busy.",
+          "y": 0.54,
+          "colors": [
+            "#fff5d2",
+            "#ffcb51",
+            "#193447"
+          ],
+          "small": "Poppins-SemiBold"
+        }
+      ]
+    }
+  ]
+}
