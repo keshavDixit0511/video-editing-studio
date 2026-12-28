@@ -7,5 +7,20 @@
   "echo": ["ArchivoBlack", "GeistMono", "#ffefe3", "#ff643d", "#48151c", "GO WILD", "OUT OF OFFICE"],
   "film": ["PlayfairDisplay-Italic", "DMSans", "#fffbe3", "#d3e4af", "#182c25", "Still here", "A SHORT FILM"],
   "orbit": ["InstrumentSerif-Regular", "JetBrainsMono", "#fff5e4", "#ffc937", "#29235a", "Free spirit", "IN MOTION"],
-  "cutout": ["BowlbyOneSC", "IBMPlexSans-Italic-var", "#192d37", "#8df9be", "#ff7458", "GET LOST", "somewhere new"]
+  "cutout": ["BowlbyOneSC", "IBMPlexSans-Italic-var", "#192d37", "#8df9be", "#ff7458", "GET LOST", "somewhere new"],
+  "terminal": ["JetBrainsMono", "GeistMono", "#c0ffbd", "#50fb85", "#05271c", "run.exe", "> READY"],
+  "split": ["ArchivoBlack", "JetBrainsMono", "#fffdee", "#ff5b31", "#311645", "BREAK", "CUT  /  02"],
+  "vinyl": ["InstrumentSerif-Italic", "DMSans", "#fff1d7", "#f0a634", "#352442", "Side A", "ON REPEAT"],
+  "stamp": ["ArchivoBlack", "GeistMono", "#ff785e", "#f8dcb4", "#392524", "ARRIVED", "PORT OF ENTRY"],
+  "wave": ["BowlbyOneSC", "Poppins-SemiBold", "#fdf1a2", "#81f8ee", "#054684", "SURF CLUB", "HIGH TIDE"],
+  "prism": ["ArchivoBlack", "GeistMono", "#ffffff", "#31e9fc", "#181131", "OFFSET", "RGB   /   03"],
+  "marquee": ["InstrumentSerif-Regular", "JetBrainsMono", "#fff7bb", "#f89845", "#590e2a", "Premiere", "ONE NIGHT ONLY"],
+  "locator": ["BricolageGrotesque", "GeistMono", "#f3ffeb", "#b2ff64", "#193828", "Sahyadri", "18.52 N   73.85 E"],
+  "sunset": ["InstrumentSerif-Italic", "DMSans", "#fff6ce", "#ff7656", "#43163e", "California", "LAST LIGHT"],
+  "focus": ["ArchivoBlack", "JetBrainsMono", "#ffffff", "#ff6555", "#232730", "RAW", "REC   00:12"],
+  "subway": ["ArchivoBlack", "GeistMono", "#f7faf3", "#65ecbf", "#123248", "CENTRAL", "NEXT STOP"],
+  "flip": ["GeistMono", "Poppins-SemiBold", "#ffecad", "#ff8568", "#27232a", "06:30", "DEPARTURES"],
+  "marker": ["IBMPlexSans-Italic-var", "ArchivoBlack", "#172823", "#edff34", "#e6cfa9", "Remember", "THIS MOMENT"],
+  "pulse": ["ArchivoBlack", "GeistMono", "#ffbdeb", "#af8aff", "#201539", "BASS", "LIVE SESSION"],
+  "chat": ["Nunito-Italic", "Poppins-SemiBold", "#172144", "#a0dbff", "#1c2444", "Coming?", "read  9:41"]
 }

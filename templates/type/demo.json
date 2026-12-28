@@ -52,5 +52,95 @@
     "start": 8,
     "end": 9,
     "y": 0.69
+  },
+  {
+    "style": "terminal",
+    "start": 9,
+    "end": 10,
+    "y": 0.27
+  },
+  {
+    "style": "split",
+    "start": 10,
+    "end": 11,
+    "y": 0.5
+  },
+  {
+    "style": "vinyl",
+    "start": 11,
+    "end": 12,
+    "y": 0.69
+  },
+  {
+    "style": "stamp",
+    "start": 12,
+    "end": 13,
+    "y": 0.27
+  },
+  {
+    "style": "wave",
+    "start": 13,
+    "end": 14,
+    "y": 0.5
+  },
+  {
+    "style": "prism",
+    "start": 14,
+    "end": 15,
+    "y": 0.69
+  },
+  {
+    "style": "marquee",
+    "start": 15,
+    "end": 16,
+    "y": 0.27
+  },
+  {
+    "style": "locator",
+    "start": 16,
+    "end": 17,
+    "y": 0.5
+  },
+  {
+    "style": "sunset",
+    "start": 17,
+    "end": 18,
+    "y": 0.69
+  },
+  {
+    "style": "focus",
+    "start": 18,
+    "end": 19,
+    "y": 0.27
+  },
+  {
+    "style": "subway",
+    "start": 19,
+    "end": 20,
+    "y": 0.5
+  },
+  {
+    "style": "flip",
+    "start": 20,
+    "end": 21,
+    "y": 0.69
+  },
+  {
+    "style": "marker",
+    "start": 21,
+    "end": 22,
+    "y": 0.27
+  },
+  {
+    "style": "pulse",
+    "start": 22,
+    "end": 23,
+    "y": 0.5
+  },
+  {
+    "style": "chat",
+    "start": 23,
+    "end": 24,
+    "y": 0.69
   }
 ]

@@ -3,6 +3,13 @@ from render import frame, STYLES
 
 
 class Titles(unittest.TestCase):
+    def test_catalog(self):
+        import json
+        from render import HERE
+        cues = json.loads((HERE / "demo.json").read_text())
+        self.assertGreaterEqual(len(STYLES), 24)
+        self.assertEqual([cue["style"] for cue in cues], list(STYLES))
+
     def test_presets(self):
         for style in STYLES:
             with self.subTest(style=style):

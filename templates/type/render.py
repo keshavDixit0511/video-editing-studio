@@ -85,6 +85,11 @@ def layers(style, text, kicker, font, small, fg, accent, ink):
 def frame(cue, t):
     style = cue["style"]
     font, small, fg, accent, ink, text, kicker = STYLES[style]
+    if style not in ("editorial","race","bubble","neon","ticket","echo","film","orbit","cutout"):
+        from extra import animate
+        args = (cue.get("text",text), cue.get("kicker",kicker), cue.get("font",font),
+                cue.get("small",small), *cue.get("colors",[fg,accent,ink]))
+        return animate(style,args,t,label,center)
     base, front = layers(style, cue.get("text",text), cue.get("kicker",kicker),
                          cue.get("font",font), cue.get("small",small),
                          *cue.get("colors",[fg,accent,ink]))
@@ -115,10 +120,10 @@ def frame(cue, t):
 
 
 def gallery(path):
-    sheet = Image.new("RGB",(1350,810),"#101117")
+    sheet = Image.new("RGB",(1350,270*math.ceil(len(STYLES)/3)),"#101117")
     for i,(name,values) in enumerate(STYLES.items()):
         tile = Image.new("RGB",(442,262),values[4] if name!="cutout" else "#152b34")
-        tile.paste(name_img := label("%02d   %s"%(i+1,name.upper()),"GeistMono",16,400,"white"),(18,15),name_img)
+        tile.paste(name_img := label("%02d   %s"%(i+1,name.upper()),"GeistMono",16,400,values[2] if name=="marker" else "white"),(18,15),name_img)
         art = frame({"style":name},.42).resize((442,196),Image.Resampling.LANCZOS)
         tile.paste(art,(0,46),art)
         sheet.paste(tile,(4+450*(i%3),4+270*(i//3)))

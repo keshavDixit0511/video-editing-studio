@@ -1,10 +1,10 @@
 # Animated titles for reels
 
-![Nine title styles](gallery.png)
+![24 title styles](gallery.png)
 
 [Watch the silent motion preview](preview.mp4) · [Edit the example timeline](demo.json) · [Browse colors and fonts](styles.json)
 
-Run from the studio root after setup. Use an upright 9:16 MP4 at least nine seconds long for the full demo.
+Run from the studio root after setup. Use an upright 9:16 MP4 at least 24 seconds long for the full demo.
 
 ```bash
 source ./activate
@@ -39,6 +39,21 @@ Times are seconds. Order cues without overlaps. The vertical center `y` ranges f
 | film | Italic serif reveal between fine rules |
 | orbit | A gold star circles the title |
 | cutout | Layered paper shapes and a scale bounce |
+| terminal | Type-on console with a blinking cursor |
+| split | Sliced letters slide together |
+| vinyl | Spinning record label beside the title |
+| stamp | Rotating double-border passport stamp |
+| wave | Letters ripple like a swell |
+| prism | Pink and cyan channels converge |
+| marquee | Chasing theater lights |
+| locator | Sliding location marker and underline |
+| sunset | Rising striped sun behind italic lettering |
+| focus | Camera framing brackets pull inward |
+| subway | Route marker travels between stations |
+| flip | Split-flap departure board |
+| marker | Three animated highlighter strokes |
+| pulse | Moving equalizer bars |
+| chat | Swinging message bubble with a read receipt |
 
 ## Refresh the catalog
 
@@ -47,5 +62,5 @@ From this directory run the following with the studio environment active.
 ```bash
 python test_titles.py
 python render.py --gallery gallery.png
-python preview.py | ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 1350x810 -r 24 -i - -pix_fmt yuv420p -crf 16 -movflags +faststart preview.mp4
+python preview.py | ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 1350x540 -r 24 -i - -pix_fmt yuv420p -crf 16 -movflags +faststart preview.mp4
 ```

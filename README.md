@@ -4,7 +4,7 @@ A Codex toolbox for cutting footage, transcribing speech, animating captions and
 
 ## Animated titles
 
-[Browse nine editable presets](templates/type/README.md) · [Watch the motion preview](templates/type/preview.mp4)
+[Browse 24 editable presets](templates/type/README.md) · [Watch the motion preview](templates/type/preview.mp4)
 
 ![Title styles](templates/type/gallery.png)
 
