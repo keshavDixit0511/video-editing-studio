@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import subprocess as sp
 import sys
 from pathlib import Path
@@ -469,7 +470,7 @@ def main():
             parser.add_argument(
                 "--vision",
                 action=argparse.BooleanOptionalAction,
-                default=vision.MODEL.exists(),
+                default=vision.MODEL.exists() and shutil.which("tesseract") is not None,
             )
         if name == "extract":
             parser.add_argument("--snap", action="store_true")

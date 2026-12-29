@@ -61,3 +61,11 @@ Ran analyze with vision enabled on the 30-second Ilahi Trail edit, extracted the
 These counts describe one reel made with bundled fonts. Two consecutive titles in the continuous pan count as one shot. The detector samples the dominant line and does not recover both. The overlap comparison measures shot flags, not per-pixel mask accuracy.
 
 Run the portable checks from the activated repository root with `python tools/test_reference.py` and `python tools/test_vision.py`. The tests generate synthetic images and clips locally. The private reel, OCR report, model and renders are excluded.
+
+## Studio 2.0
+
+Tested the 194 presets at six time positions each on both synthetic scenery and two excerpts of the 30-second Ilahi Trail reel (portrait and ridge). Checked frame dimensions, byte format, visible changes and distinct output sequences, plus transition endpoints and monotonic ramp endpoints. The preview generator separately rendered all presets to a 40-second 1200 × 810 silent catalog at 8 fps.
+
+The selector chose Adventure and estimated 132 BPM. Rendered the 900-frame reel at 540 × 960 with overlays disabled to preserve existing captions, and verified decoding and the flash scan. Rendered the example timeline on the clean reel at 180 × 320. These are integration checks, not 194 full-length exports.
+
+Used Animation Principles to probe the source, Motion Art Direction to inspect a three-frame contact sheet, and the Lower Thirds renderer to check transparency, bounds and timing on its standalone example. The reference, vision and typography regression suites passed. Private media and test output stay outside version control.

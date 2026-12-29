@@ -1,0 +1,22 @@
+{
+  "grain": [11.0],
+  "vignette": [0.56],
+  "bloom": [0.42],
+  "chroma": [0.017],
+  "scanlines": [0.32],
+  "dust": [58.0],
+  "rain": [95.0],
+  "snow": [54.0],
+  "light-leak": [0.6],
+  "letterbox": [0.1],
+  "poster": [36.0],
+  "sketch": [1.0],
+  "comic": [28.0],
+  "kaleidoscope": [1.0],
+  "tilt-shift": [0.35],
+  "prism-trail": [0.15],
+  "datamosh": [0.06],
+  "halftone": [0.25],
+  "fisheye": [0.32],
+  "outline": [2.0]
+}

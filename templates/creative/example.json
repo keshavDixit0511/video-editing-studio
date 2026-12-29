@@ -1,0 +1,11 @@
+{
+  "snap": true,
+  "label": "HIGH COUNTRY",
+  "overrides": {"grade":"monsoon","transition":"diagonal-wipe"},
+  "shots": [
+    {"title":{"text":"Into the hills","kicker":"A WEEKEND AWAY"},"y":0.24,"overrides":{"type":"editorial"}},
+    {"points":[[0.2,0.67],[0.31,0.4],[0.55,0.48],[0.63,0.31]],"label":"RIDGE TRAIL","overrides":{"graphic":"route"}},
+    {"clean":true,"overrides":{"fx":"bloom","ramp":"coast"}},
+    {"label":"THE SUMMIT","overrides":{"graphic":"behind","transition":"iris"}}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "accelerate": [2.0],
+  "brake": [2.0],
+  "smooth": [1.0],
+  "coast": [0.78],
+  "surge": [0.8],
+  "bullet": [0.94],
+  "sprint": [0.94],
+  "waves": [0.74],
+  "triple": [0.64],
+  "late-kick": [3.5]
+}

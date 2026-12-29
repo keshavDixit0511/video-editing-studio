@@ -1,4 +1,8 @@
-# Video Editing Studio
+# Video Editing Studio 2.0
+
+[194 creative presets](templates/creative/README.md) · [Watch the catalog](templates/creative/preview.mp4) · [Preset IDs](templates/creative/INDEX.md)
+
+![Editing styles](templates/creative/edit.jpg)
 
 A Codex toolbox for cutting footage, transcribing speech, animating captions and rendering vertical shorts. [Watch the six-second launch demo](examples/short-editing-test.mp4) or inspect the [caption overlay](examples/captions-verified.webm).
 
@@ -7,7 +11,6 @@ A Codex toolbox for cutting footage, transcribing speech, animating captions and
 [Analyze a reel, extract its timing and apply it to new footage](templates/reference/README.md) or start from the [30-second travel preset](templates/reference/trail.json).
 
 Enable [automatic font matching, title motion, transition and person masking](templates/reference/README.md#automatic-vision-pass) with `bash tools/setup-vision.sh` after installing Tesseract.
-
 
 ## Animated titles
 
