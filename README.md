@@ -67,3 +67,13 @@ MotionSites includes the web builder, 3D builder, cinematic scroll and walk-in w
 OpenMotion includes its entry skill, direction, production, reference analysis, template extraction and template rendering. The local analysis scripts run without cloud login. For hosted tools, inspect `codex mcp list` first. If no OpenMotion entry exists, register it with `codex mcp add openmotion --url https://apps.open-design.ai/mcp`. If prompted, complete OAuth. Otherwise use `codex mcp login openmotion` and restart Codex. Do not commit credentials.
 
 Run `python tools/test-motion.py` after setup and activation. It analyzes the sample video and runs the MotionSites screenshot tool against a temporary local page in desktop and mobile Chromium.
+
+### Adventure Full HD export
+
+For a vertical reel with existing captions and MP4-compatible audio such as AAC, run
+
+```sh
+python tools/studio.py render input.mp4 adventure.mp4 --preset edit/adventure --width 1080 --config examples/adventure-hd.json
+```
+
+The example skips extra graphics and uses the optional `hd-copy` export profile (H.264 CRF 19, 19 Mbps maximum rate, 26 Mb buffer). It copies the first audio stream unchanged. Remove the `export` key to use the default AAC encoder and CRF 16.

@@ -143,6 +143,7 @@ def render(video, out, name, config, width):
         "rawvideo",
         "-",
     ]
+    hd = config.get("export") == "hd-copy"
     write = [
         "ffmpeg",
         "-n",
@@ -169,15 +170,14 @@ def render(video, out, name, config, width):
         "-threads",
         "4",
         "-crf",
-        "16",
+        "19" if hd else "16",
+        *(["-maxrate", "19M", "-bufsize", "26M"] if hd else []),
         "-preset",
         "veryfast",
         "-pix_fmt",
         "yuv420p",
         "-c:a",
-        "aac",
-        "-b:a",
-        "224k",
+        *(["copy"] if hd else ["aac", "-b:a", "224k"]),
         "-t",
         str(cuts[-1] / 30),
         "-movflags",
