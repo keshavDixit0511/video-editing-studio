@@ -1,0 +1,39 @@
+{
+  "id": 6,
+  "style": "velvet-close",
+  "brief": "Red-toned close-ups with brisk cuts and a soft opening",
+  "frames": 247,
+  "fps": 30,
+  "ratio": 1.3333333333333333,
+  "cuts": [
+    46,
+    56,
+    89,
+    133,
+    154,
+    166,
+    187,
+    199
+  ],
+  "cues": [],
+  "rgb": [
+    1.15,
+    0.84,
+    0.8
+  ],
+  "size": 0.06,
+  "y": 0.8,
+  "colors": [
+    "#ffecdd"
+  ],
+  "push": 0.055,
+  "fade": 15,
+  "font": "InstrumentSerif-Regular.ttf",
+  "features": [
+    1.333,
+    0.327,
+    0.812,
+    0.996,
+    0.544
+  ]
+}

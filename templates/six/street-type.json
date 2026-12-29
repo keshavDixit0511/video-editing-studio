@@ -1,0 +1,54 @@
+{
+  "id": 3,
+  "style": "street-type",
+  "brief": "Wide moving subject with oversized masked lettering",
+  "frames": 598,
+  "fps": 30,
+  "ratio": 1.7777777777777777,
+  "cuts": [
+    49,
+    242,
+    269,
+    290,
+    325,
+    342,
+    406,
+    478,
+    546,
+    564,
+    583
+  ],
+  "cues": [
+    49,
+    105,
+    166,
+    242,
+    290,
+    342,
+    406,
+    478,
+    546
+  ],
+  "rgb": [
+    0.99,
+    0.97,
+    0.88
+  ],
+  "size": 0.32,
+  "y": 0.46,
+  "colors": [
+    "#b1172d",
+    "#ac142b",
+    "#faf7e7"
+  ],
+  "push": 0.04,
+  "fade": 9,
+  "font": "ArchivoBlack.ttf",
+  "features": [
+    1.774,
+    0.454,
+    0.144,
+    0.364,
+    0.239
+  ]
+}

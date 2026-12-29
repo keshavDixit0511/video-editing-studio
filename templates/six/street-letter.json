@@ -1,0 +1,36 @@
+{
+  "id": 1,
+  "style": "street-letter",
+  "brief": "Night street movement with a single sustained quote",
+  "frames": 366,
+  "fps": 30,
+  "ratio": 0.7931034482758621,
+  "cuts": [
+    156,
+    223,
+    271,
+    288,
+    339
+  ],
+  "cues": [],
+  "rgb": [
+    1.04,
+    0.95,
+    0.77
+  ],
+  "size": 0.056,
+  "y": 0.5,
+  "colors": [
+    "#fff9ec"
+  ],
+  "push": 0.01,
+  "fade": 2,
+  "font": "InstrumentSerif-Regular.ttf",
+  "features": [
+    0.793,
+    0.221,
+    0.316,
+    0.58,
+    0.339
+  ]
+}

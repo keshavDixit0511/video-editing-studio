@@ -1,0 +1,30 @@
+{
+  "id": 5,
+  "style": "lunar-pair",
+  "brief": "Pair a bright detail against darkness with a warm portrait",
+  "frames": 260,
+  "fps": 30,
+  "ratio": 0.5625,
+  "cuts": [],
+  "cues": [],
+  "rgb": [
+    1.16,
+    0.86,
+    0.61
+  ],
+  "size": 0.07,
+  "y": 0.72,
+  "colors": [
+    "#ffeac4"
+  ],
+  "push": 0.045,
+  "fade": 4,
+  "font": "InstrumentSerif-Regular.ttf",
+  "features": [
+    0.562,
+    0.172,
+    0.381,
+    0.74,
+    0.635
+  ]
+}

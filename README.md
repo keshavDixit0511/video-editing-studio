@@ -77,3 +77,24 @@ python tools/studio.py render input.mp4 adventure.mp4 --preset edit/adventure --
 ```
 
 The example skips extra graphics and uses the optional `hd-copy` export profile (H.264 CRF 19, 19 Mbps maximum rate, 26 Mb buffer). It copies the first audio stream unchanged. Remove the `export` key to use the default AAC encoder and CRF 16.
+
+## Seven reusable reference edits
+
+- [Shukrana](templates/shukrana) applies ivory and gold captions, light leaks and floating highlights to a pre-cut vertical reel. Select it explicitly for a reflective story.
+- [Six visual references](templates/six) includes Street Letter, Silver Echo, Street Type, Amber Burn, Lunar Pair and Velvet Close. Run `python tools/reference_pack.py clip.mp4` to rank these six by visual similarity.
+
+### Render Shukrana
+
+Use the studio Python environment with FFmpeg and ffprobe. Install Noto Color Emoji at `/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf` for the heart and sparkle icons (Debian package `fonts-noto-color-emoji`), or remove the icons in your copy.
+
+```sh
+cp templates/shukrana/style.json my-story.json
+# Edit the captions in my-story.json before rendering.
+python tools/shukrana.py input.mp4 output.mp4 --config my-story.json
+```
+
+The default config contains the original ten Roman Hindi cues and a text-free pause from 11 to 16.6 seconds. Change the upper line in `top`, italic line in `text`, centre height in `y` (270–1624 pixels) and italic font size in `size` (20–165). Keep both lines empty to hide a cue. Adjust the gold and ivory colours and the light leak times in `leaks`.
+
+Use a 45-second design timeline for all cue times. A 30-second video plays a cue at 30 seconds at the 20-second mark. The renderer preserves footage speed, centre crops to 1080 × 1920 at 24 fps and scales the effects with the timeline. Review face placement, particularly the upper captions near the end. Use MP4 input with a known video duration and a fresh output filename.
+
+Source audio is retained when present. Append `--music track.wav` to replace it with a track trimmed to the video length. Short tracks do not loop. No personal footage or soundtrack is included.
