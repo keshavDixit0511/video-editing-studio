@@ -78,9 +78,10 @@ python tools/studio.py render input.mp4 adventure.mp4 --preset edit/adventure --
 
 The example skips extra graphics and uses the optional `hd-copy` export profile (H.264 CRF 19, 19 Mbps maximum rate, 26 Mb buffer). It copies the first audio stream unchanged. Remove the `export` key to use the default AAC encoder and CRF 16.
 
-## Seven reusable reference edits
+## Eight reusable reference edits
 
 - [Shukrana](templates/shukrana) applies ivory and gold captions, light leaks and floating highlights to a pre-cut vertical reel. Select it explicitly for a reflective story.
+- [Shukrana Motion Edition](templates/shukrana-motion) keeps the captions and particles, with an ungraded diagonal opening, zooms, white dissolves and a split-panel reveal.
 - [Six visual references](templates/six) includes Street Letter, Silver Echo, Street Type, Amber Burn, Lunar Pair and Velvet Close. Run `python tools/reference_pack.py clip.mp4` to rank these six by visual similarity.
 
 ### Render Shukrana

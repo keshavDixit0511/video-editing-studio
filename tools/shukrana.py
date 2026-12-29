@@ -4,6 +4,7 @@ from math import sin, cos, pi
 
 c.setNumThreads(2)
 import json, argparse
+import reference_motion as motion
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -206,9 +207,49 @@ def frame(b, n):
 
 grade = "eq=contrast=1.035:saturation=0.94:brightness=-0.009,colorbalance=rs=-.012:bs=.022:rh=.035:bh=-.042,unsharp=5:5:0.22"
 duration = count / 24
+plan = cfg.get("motion")
+panel_start = panel_end = -1
+if plan is not None:
+    plan = dict(plan, cuts=[])
+    yy, xx = np.mgrid[:1920, :1080].astype("float32")
+    xx /= 1080
+    yy /= 1920
+    if plan.get("panel"):
+        start, end = plan["panel"]
+        if not 0 <= start < end < 1080:
+            parser.error("Panel frames must satisfy 0 <= start < end < 1080")
+        panel_start, panel_end = [
+            min(count - 1, round(v * count / 1080)) for v in (start, end)
+        ]
+
+
+def move(b, n):
+    if plan is None:
+        return b
+
+    def get(j, t, z):
+        if z == 1:
+            return b
+        return c.warpAffine(b, c.getRotationMatrix2D((540, 960), 0, z), (1080, 1920))
+
+    return motion.compose(plan, n * 1080 / count, get, False, xx, yy)
+
+
+def panel(left, right, n):
+    u = motion.ease((n - panel_start) / (panel_end - panel_start))
+    d = np.abs(xx - 0.5 + 0.13 * (yy - 0.5)) - 0.59 * u
+    mask = c.cvtColor(np.clip(127 - d * 8000, 0, 255).astype("uint8"), c.COLOR_GRAY2BGR)
+    img = c.add(
+        c.multiply(left, 255 - mask, scale=1 / 255),
+        c.multiply(right, mask, scale=1 / 255),
+    )
+    img[np.abs(d) < 0.0018] = [153, 218, 255]
+    return img
+
+
 grade = (
-    "fps=24,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,"
-    + grade
+    "fps=24,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"
+    + ("," + grade if plan is None else "")
 )
 decode = [
     "ffmpeg",
@@ -253,7 +294,15 @@ with sp.Popen(decode, stdout=sp.PIPE) as src, sp.Popen(encode, stdin=sp.PIPE) as
                 raise RuntimeError("Incomplete video frame")
             prev = data
             b = np.frombuffer(data, np.uint8).reshape(1920, 1080, 3).copy()
-            dst.stdin.write(frame(b, n))
+            if panel_start < panel_end:
+                if n == panel_start:
+                    left = b.copy()
+                if panel_start < n < panel_end:
+                    continue
+                if n == panel_end:
+                    for k in range(panel_start + 1, panel_end):
+                        dst.stdin.write(frame(panel(left, b, k), k))
+            dst.stdin.write(frame(move(b, n), n))
         dst.stdin.close()
         while src.stdout.read(65536):
             pass
