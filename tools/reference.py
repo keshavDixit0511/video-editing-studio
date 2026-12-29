@@ -8,6 +8,7 @@ from pathlib import Path
 
 import cv2 as cv
 import numpy as np
+import vision
 from scipy.signal import correlate, find_peaks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +125,7 @@ def boundaries(frames, diff):
     return cuts
 
 
-def analyze(path):
+def analyze(path, advanced=False):
     frames, diff = scan(path)
     cuts = boundaries(frames, diff)
     audio = sp.check_output(
@@ -188,6 +189,8 @@ def analyze(path):
                 np.arange(other, len(frames) / FPS, period).round(3).tolist()
             )
             rhythm["phase_adjusted"] = True
+    if advanced:
+        vision.inspect_video(path, frames, result["shots"])
     return result
 
 
@@ -223,6 +226,27 @@ def extract(report, snap=False):
                 ],
             )
         )
+        if "typography" in s:
+            hit = s["typography"]
+            if hit is None:
+                slots[-1]["titles"] = []
+                continue
+            title = slots[-1]["titles"][0]
+            title.update(
+                enabled=True,
+                font=hit["font"],
+                y=max(0.125, min(0.875, hit["y"])),
+                animation=hit["animation"],
+                behind_body=hit["behind_body"],
+            )
+            title["style"] = {
+                "slide-right": "race",
+                "slide-left": "locator",
+                "wipe": "editorial",
+                "rise": "neon",
+            }.get(hit["animation"], "film")
+            if hit.get("small"):
+                title["small"] = hit["small"]
     if snap and report["rhythm"]:
         grid = np.rint(np.array(report["rhythm"]["seconds"]) * FPS).astype(int)
         for left, right in zip(slots, slots[1:]):
@@ -283,7 +307,9 @@ def apply(template, clips, output, width, music, no_titles):
             for key in ("font", "small"):
                 if key in cue and Path(cue[key]).name != cue[key]:
                     raise ValueError("Use a font basename")
-            frame(cue, 0.5)
+            if cue.get("behind_body"):
+                vision.segmenter()
+            vision.animate(frame, cue, 0.5)
     if not 0 <= template["grade"] <= 1:
         raise ValueError("Grade strength must be between zero and one")
     if len(clips) not in (1, len(slots)):
@@ -412,7 +438,7 @@ def apply(template, clips, output, width, music, no_titles):
                         lo, hi = cue.get("in", 0), cue.get("out", 1)
                         if no_titles or not cue["enabled"] or not lo <= t < hi:
                             continue
-                        art = np.asarray(frame(cue, (t - lo) / (hi - lo)))
+                        art = vision.animate(frame, cue, (t - lo) / (hi - lo))
                         scale = cue.get("scale", 1)
                         w, h = round(width * scale), round(height * scale / 4)
                         art = cv.resize(art, (w, h), interpolation=cv.INTER_AREA)
@@ -422,6 +448,8 @@ def apply(template, clips, output, width, music, no_titles):
                         y = min(height - h, max(0, round(cue["y"] * height - h / 2)))
                         roi = img[y : y + h, x : x + w]
                         alpha = art[:, :, 3:].astype("float32") / 255
+                        if cue.get("behind_body"):
+                            alpha *= 1 - vision.person(img)[y : y + h, x : x + w, None]
                         roi[:] = art[:, :, 2::-1] * alpha + roi * (1 - alpha)
                     encoder.stdin.write(img.tobytes())
             if dec.returncode:
@@ -437,6 +465,12 @@ def main():
         parser = commands.add_parser(name)
         parser.add_argument("input")
         parser.add_argument("output")
+        if name == "analyze":
+            parser.add_argument(
+                "--vision",
+                action=argparse.BooleanOptionalAction,
+                default=vision.MODEL.exists(),
+            )
         if name == "extract":
             parser.add_argument("--snap", action="store_true")
     parser.add_argument("clips", nargs="+")
@@ -447,7 +481,7 @@ def main():
     parser.add_argument("--no-titles", action="store_true")
     args = cli.parse_args()
     if args.action == "analyze":
-        save(args.output, analyze(args.input))
+        save(args.output, analyze(args.input, args.vision))
     elif args.action == "extract":
         save(args.output, extract(json.loads(Path(args.input).read_text()), args.snap))
     else:

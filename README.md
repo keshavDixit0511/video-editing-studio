@@ -6,6 +6,9 @@ A Codex toolbox for cutting footage, transcribing speech, animating captions and
 
 [Analyze a reel, extract its timing and apply it to new footage](templates/reference/README.md) or start from the [30-second travel preset](templates/reference/trail.json).
 
+Enable [automatic font matching, title motion, transition and person masking](templates/reference/README.md#automatic-vision-pass) with `bash tools/setup-vision.sh` after installing Tesseract.
+
+
 ## Animated titles
 
 [Browse 24 editable presets](templates/type/README.md) · [Watch the motion preview](templates/type/preview.mp4)

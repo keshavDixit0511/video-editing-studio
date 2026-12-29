@@ -44,3 +44,20 @@ The stall reproduced with system Chromium 156. The native CLI succeeded with the
 ## Motion integration checks
 
 The expanded inventory contains 37 top-level skills after setup. MotionSites loaded two local stills in the scroll fallback and checked the stage interpolation helper at desktop and mobile widths. The screenshot report showed no failed requests, overflow, broken images or console errors. OpenMotion measured frames at 0.5, 2 and 4 seconds of the launch demo. These checks exclude hosted generation, OAuth, WebCodecs streaming and full 3D rendering.
+
+## Reference vision benchmark
+
+Ran analyze with vision enabled on the 30-second Ilahi Trail edit, extracted the JSON without manual corrections, and applied it to clean footage. Ground truth comes from the original shot list and title render settings. No project metadata was supplied to the analyzer.
+
+| Check | Observed result |
+|---|---|
+| Scene boundaries | 11 of 11 found within one frame of the original cut or dissolve center |
+| Transition type | 7 dissolves and 4 cuts correctly distinguished. Blend lengths are estimates. |
+| Title presence | 10 captioned shots detected and 2 clear shots left clear |
+| Main font | 9 of 10 captioned shots. The final kicker won over the headline. |
+| Main entrance | 8 of 10 by direction or reveal type. Two horizontal entrances were labeled rises. |
+| Subject overlap | All 3 shots that used person masking were flagged. No other shots flagged. |
+
+These counts describe one reel made with bundled fonts. Two consecutive titles in the continuous pan count as one shot. The detector samples the dominant line and does not recover both. The overlap comparison measures shot flags, not per-pixel mask accuracy.
+
+Run the portable checks from the activated repository root with `python tools/test_reference.py` and `python tools/test_vision.py`. The tests generate synthetic images and clips locally. The private reel, OCR report, model and renders are excluded.

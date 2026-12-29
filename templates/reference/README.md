@@ -1,6 +1,6 @@
 # Reference to template
 
-Turn the pacing of a short reference into a reusable 9:16 edit. Analysis runs locally. The report and template contain numbers, color values and title settings. Neither embeds frames, sound, file paths or a link to the original.
+Turn the pacing of a short reference into a reusable 9:16 edit. Analysis runs locally. The report contains measurements and may include recognized words. Keep it private. Extraction uses replacement text. Neither embeds frames, sound, file paths or a link to the original.
 
 ## Quick start
 
@@ -41,6 +41,27 @@ The included template started from a 30-second travel reference. The detector fo
 | x, y, scale | Normalized title center and relative width. Scale 0.2–1, x between half the scale and 1 minus half the scale. Keep y within 0.125–0.875. |
 | style, text, kicker, colors, font, small | Pick from the [24 styles](../type/README.md). Colors are foreground, accent and ink. Use bundled font basenames. |
 
-The detector compares color histograms across nearby frames and uses frame differences to estimate cuts versus blends. Static edges suggest title positions. Texture, camera motion and similar-colored shots can mislead it. The generated style is a starting suggestion based on brightness and motion. Review scene boundaries and text manually. There is no OCR, exact font recovery, LUT reconstruction or automatic rotoscoping.
+The detector compares color histograms across nearby frames and uses frame differences to estimate cuts versus blends. Static edges suggest title positions. Texture, camera motion and similar-colored shots can mislead it. The generated style is a starting suggestion based on brightness and motion. Review scene boundaries and text manually. Use the vision pass below to refine those suggestions.
 
 Run `python tools/test_reference.py` for synthetic video transfer, timing, validation, beat snapping and preset checks.
+
+## Automatic vision pass
+
+On Linux install Tesseract with English data (Debian packages `tesseract-ocr` and `tesseract-ocr-eng`). From the repository root run:
+
+```bash
+source ./activate
+bash tools/setup-vision.sh
+python tools/reference.py analyze reference.mp4 work/vision.json --vision
+python tools/reference.py extract work/vision.json work/layout.json
+python tools/reference.py apply work/layout.json work/review.mp4 replacement.mp4 --width 540
+```
+
+Setup downloads the [OpenCV Zoo PP-HumanSeg model](https://github.com/opencv/opencv_zoo/tree/main/models/human_segmentation_pphumanseg) into ignored local storage and verifies its SHA-256 digest. No video leaves the machine. The CLI uses vision automatically when these weights exist. Use `--no-vision` for the original lightweight analysis. Old templates still work.
+
+- **Fonts** — Tesseract reads sample words on the image and contrast masks. The detector compares normalized glyph shapes against bundled TTFs. The report includes a representative word, best match, similarity score, approximate vertical center and sometimes a smaller typeface. Similarity is correlation with an aspect penalty, not a probability. Check short, italic, outlined or partially hidden words. External fonts get the nearest available match.
+- **Text motion** — Edge tracking and reveal coverage classify entrances. Edit `animation` on a cue to choose `slide-left`, `slide-right`, `rise`, `drop`, `wipe`, `fade` or `static`. Remove the property for the preset's native motion. Tracking estimates the dominant entrance, so secondary animated words and complex 3D paths may be missed.
+- **Transitions** — At detected boundaries the engine measures progress between outgoing and incoming images over 15 frames. The report labels cuts and dissolves. Extraction passes the blend duration to the renderer. Whip pans, wipes and custom transitions can resemble either class.
+- **Behind the body** — The detector counts stationary edges that disappear as a segmented person covers them. For `behind_body: true`, rendering recomputes a soft person mask on the new footage for every active title frame. Set false for foreground text. Static occlusion, busy backgrounds, hair and motion blur can cause mistakes.
+
+Review placeholders before export. Automatic extraction chooses one dominant title per shot and leaves shots without recognized text clear. Add extra timed cues for caption changes within a shot. The detector works best on upright 9:16 footage with legible Latin lettering. Run `python tools/test_vision.py` for offline synthetic checks.
