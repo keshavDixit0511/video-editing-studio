@@ -1,0 +1,74 @@
+{
+  "style": "street-type",
+  "fps": 30,
+  "frames": 598,
+  "cuts": [
+    49,
+    242,
+    269,
+    290,
+    325,
+    342,
+    406,
+    478,
+    546,
+    564,
+    583
+  ],
+  "cues": [
+    49,
+    105,
+    166,
+    242,
+    290,
+    342,
+    406,
+    478,
+    546
+  ],
+  "intro": 0,
+  "outro": 0,
+  "push": 0,
+  "effects": [
+    {
+      "kind": "diagonal-open",
+      "start": 0,
+      "end": 8
+    },
+    {
+      "kind": "panel",
+      "start": 321,
+      "end": 342
+    },
+    {
+      "kind": "zoom",
+      "centres": [
+        269,
+        406,
+        478,
+        546,
+        564,
+        591
+      ],
+      "radius": 5,
+      "amount": 0.28
+    },
+    {
+      "kind": "white-dissolve",
+      "centres": [
+        268,
+        325,
+        406,
+        478,
+        563,
+        591
+      ],
+      "radius": 5,
+      "amount": 0.24
+    },
+    {
+      "kind": "masked-title",
+      "duration": 5
+    }
+  ]
+}

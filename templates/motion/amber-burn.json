@@ -1,0 +1,39 @@
+{
+  "style": "amber-burn",
+  "fps": 30,
+  "frames": 617,
+  "cuts": [],
+  "cues": [
+    90,
+    188,
+    255,
+    325,
+    410,
+    510
+  ],
+  "intro": 0,
+  "outro": 0,
+  "push": 0,
+  "effects": [
+    {
+      "kind": "burn",
+      "start": 0,
+      "end": 188,
+      "peaks": [
+        6,
+        20,
+        44,
+        68,
+        90,
+        110,
+        134,
+        158
+      ],
+      "radius": 10
+    },
+    {
+      "kind": "word-rise",
+      "duration": 5
+    }
+  ]
+}

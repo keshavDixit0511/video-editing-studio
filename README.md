@@ -98,3 +98,11 @@ The default config contains the original ten Roman Hindi cues and a text-free pa
 Use a 45-second design timeline for all cue times. A 30-second video plays a cue at 30 seconds at the 20-second mark. The renderer preserves footage speed, centre crops to 1080 × 1920 at 24 fps and scales the effects with the timeline. Review face placement, particularly the upper captions near the end. Use MP4 input with a known video duration and a fresh output filename.
 
 Source audio is retained when present. Append `--music track.wav` to replace it with a track trimmed to the video length. Short tracks do not loop. No personal footage or soundtrack is included.
+
+### Transitions and effects only
+
+Add `--motion-only` to `tools/reference_pack.py` for [six editable motion timelines](templates/motion). Use this mode when asked for the reference transitions without filters or grading. Omit `--text` for footage only. Existing full-look presets remain available without this flag.
+
+```sh
+python tools/reference_pack.py walk.mp4 turn.mp4 --style street-letter --motion-only --output cuts.mp4
+```

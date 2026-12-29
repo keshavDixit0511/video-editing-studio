@@ -1,0 +1,25 @@
+{
+  "style": "velvet-close",
+  "fps": 30,
+  "frames": 247,
+  "cuts": [],
+  "cues": [],
+  "intro": 0,
+  "outro": 0,
+  "push": 0,
+  "effects": [
+    {
+      "kind": "overlay",
+      "peaks": [
+        0,
+        46,
+        89,
+        133,
+        166,
+        199
+      ],
+      "radius": 14,
+      "opacity": 0.55
+    }
+  ]
+}

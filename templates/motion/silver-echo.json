@@ -1,0 +1,28 @@
+{
+  "style": "silver-echo",
+  "fps": 30,
+  "frames": 505,
+  "cuts": [],
+  "cues": [
+    58,
+    73,
+    106,
+    153,
+    200,
+    247,
+    292,
+    325,
+    377,
+    420,
+    465
+  ],
+  "intro": 60,
+  "outro": 0,
+  "push": 0,
+  "effects": [
+    {
+      "kind": "word-rise",
+      "duration": 5
+    }
+  ]
+}

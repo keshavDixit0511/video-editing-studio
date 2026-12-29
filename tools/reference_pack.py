@@ -6,6 +6,7 @@ import cv2 as cv
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import vision
+import reference_motion as motion
 
 cv.setNumThreads(2)
 root = Path(__file__).resolve().parents[1] / "templates/six"
@@ -54,6 +55,12 @@ def rank(paths):
 
 
 def render(a, paths, out, width, words):
+    neutral = "effects" in a
+    if neutral:
+        effects = {e["kind"]: e for e in a["effects"]}
+        if "overlay" in effects and len(paths) < 2:
+            raise ValueError("Supply a portrait and a flower overlay on black")
+        title = effects.get("masked-title", effects.get("word-rise", {}))
     n = a["id"]
     if n == 5 and len(paths) < 2:
         raise ValueError("Supply a detail and a portrait")
@@ -66,6 +73,10 @@ def render(a, paths, out, width, words):
 
     def get(j, t, z):
         v = clips[j % len(clips)]
+        if neutral and len(paths) == 1 and a["cuts"]:
+            # Distribute spare footage between jump cuts without retiming shots.
+            spare = max(0, int(v.get(7) * 30 / v.get(5)) - total)
+            t += j * spare // len(a["cuts"])
         pos = min(int(t * v.get(5) / 30), int(v.get(7)) - 1)
         if int(v.get(1)) != pos:
             v.set(1, pos)
@@ -110,25 +121,30 @@ def render(a, paths, out, width, words):
     y /= h
     shade = np.clip(1 - 0.55 * ((x - 0.5) ** 2 + (y - 0.5) ** 2), 0, 1)[:, :, None]
     for i in range(total):
-        j = sum(i >= c for c in a["cuts"])
-        start = ([0] + a["cuts"])[j]
-        stop = (a["cuts"] + [total])[j]
-        z = 1 + a["push"] * (i - start) / (stop - start)
-        if n == 5:
-            mix = 0.5 - 0.5 * np.cos(np.pi * i / 30)
-            b = cv.addWeighted(get(0, i, z), 1 - mix, get(1, i, z), mix, 0)
+        if neutral:
+            b = motion.compose(a, i, get, len(paths) > 1, x, y)
         else:
-            b = get(j, i - start if len(paths) > 1 else i, z)
-        if n == 2:
-            b = cv.cvtColor(cv.cvtColor(b, cv.COLOR_BGR2GRAY), cv.COLOR_GRAY2BGR)
-        img = b.astype("float32") * np.array(a["rgb"][::-1], dtype="float32") * shade
-        if n == 4:
-            q = i / 30
-            glow = np.exp(-(((x - (q * 0.6 % 1.5 - 0.25) + y * 0.17) / 0.24) ** 2))
-            img = img * (0.14 if i < 188 else 1) + glow[:, :, None] * np.float32(
-                [38, 64, 235]
-            ) * (1 if i < 188 else 0.21)
-        b = np.clip(img, 0, 255).astype("uint8")
+            j = sum(i >= c for c in a["cuts"])
+            start = ([0] + a["cuts"])[j]
+            stop = (a["cuts"] + [total])[j]
+            z = 1 + a["push"] * (i - start) / (stop - start)
+            if n == 5:
+                mix = 0.5 - 0.5 * np.cos(np.pi * i / 30)
+                b = cv.addWeighted(get(0, i, z), 1 - mix, get(1, i, z), mix, 0)
+            else:
+                b = get(j, i - start if len(paths) > 1 else i, z)
+            if n == 2:
+                b = cv.cvtColor(cv.cvtColor(b, cv.COLOR_BGR2GRAY), cv.COLOR_GRAY2BGR)
+            img = (
+                b.astype("float32") * np.array(a["rgb"][::-1], dtype="float32") * shade
+            )
+            if n == 4:
+                q = i / 30
+                glow = np.exp(-(((x - (q * 0.6 % 1.5 - 0.25) + y * 0.17) / 0.24) ** 2))
+                img = img * (0.14 if i < 188 else 1) + glow[:, :, None] * np.float32(
+                    [38, 64, 235]
+                ) * (1 if i < 188 else 0.21)
+            b = np.clip(img, 0, 255).astype("uint8")
         k = sum(i >= c for c in a["cues"])
         if words and k < len(words) and words[k]:
             msg = words[k]
@@ -143,7 +159,11 @@ def render(a, paths, out, width, words):
                 )
             )
             layer = Image.fromarray(b[:, :, ::-1])
-            phase = min(1, (i - ([0] + a["cues"])[k] + 1) / 5)
+            phase = min(
+                1,
+                (i - ([0] + a["cues"])[k] + 1)
+                / (max(1, title.get("duration", 1)) if neutral else 5),
+            )
             ImageDraw.Draw(layer).text(
                 (width / 2, h * (a["y"] + 0.035 * (1 - phase))),
                 msg,
@@ -155,14 +175,18 @@ def render(a, paths, out, width, words):
             )
             alpha = phase * (
                 1 - np.clip((vision.person(b) - 0.3) * 2.5, 0, 1)[:, :, None]
-                if n == 3
+                if ("masked-title" in effects if neutral else n == 3)
                 else 1
             )
             b = (b * (1 - alpha) + np.asarray(layer)[:, :, ::-1] * alpha).astype(
                 "uint8"
             )
-        fade = min(1, (i + 1) / a["fade"], (total - i) / 7)
-        enc.stdin.write((b * fade).astype("uint8").tobytes())
+        fade = (
+            motion.envelope(a, i)
+            if neutral
+            else min(1, (i + 1) / a["fade"], (total - i) / 7)
+        )
+        enc.stdin.write((b if fade == 1 else (b * fade).astype("uint8")).tobytes())
     enc.stdin.close()
     if enc.wait():
         raise RuntimeError("Encoding failed")
@@ -173,7 +197,12 @@ def render(a, paths, out, width, words):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("clips", nargs="+")
-    p.add_argument("--style")
+    p.add_argument(
+        "--motion-only",
+        action="store_true",
+        help="Use timing and compositing without a grade or filter",
+    )
+    p.add_argument("--style", choices=sorted(f.stem for f in root.glob("*.json")))
     p.add_argument("--output")
     p.add_argument("--text", default="")
     p.add_argument(
@@ -190,8 +219,25 @@ if __name__ == "__main__":
             )
         style = choices[0][0]
     if args.output:
+        config = json.loads((root / (style + ".json")).read_text())
+        if args.motion_only:
+            if (
+                style in ("lunar-pair", "velvet-close")
+                and len(args.clips) < 2
+                and not args.style
+            ):
+                style = next(
+                    name
+                    for name, _ in choices
+                    if name not in ("velvet-close", "lunar-pair")
+                )
+                print("Single clip fallback:", style)
+                config = json.loads((root / (style + ".json")).read_text())
+            config.update(
+                json.loads((root.parent / "motion" / (style + ".json")).read_text())
+            )
         render(
-            json.loads((root / (style + ".json")).read_text()),
+            config,
             args.clips,
             args.output,
             args.width,
