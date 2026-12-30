@@ -87,8 +87,17 @@ The example skips extra graphics and uses the optional `hd-copy` export profile 
 - [Shukrana](templates/shukrana) applies ivory and gold captions, light leaks and floating highlights to a pre-cut vertical reel. Select it explicitly for a reflective story.
 - [Shukrana Motion Edition](templates/shukrana-motion) keeps the captions and particles, with an ungraded diagonal opening, zooms, white dissolves and a split-panel reveal.
 - [Shukrana Carousel Edition](templates/shukrana-carousel) pairs oversized masked titles with seven moving photo cards automatically placed clear of detected faces and captions.
+- [Amber](templates/amber) renders a warm portrait with a rising subject cutout, masked serif quote and 13 quick shots in 9:16 and 4:5.
 - [Velvet Bloom](templates/velvet-bloom) renders a face-tracked floral double exposure with separate 9:16 Reel and 4:3 close-up layouts.
 - [Six visual references](templates/six) includes Street Letter, Silver Echo, Street Type, Amber Burn, Lunar Pair and Velvet Close. Run `python tools/reference_pack.py clip.mp4` to rank these six by visual similarity.
+
+### Render Amber
+
+Choose a portrait take of about five seconds. Run `bash tools/setup-vision.sh` once for face tracking and the cutout. Use `--clean` to omit the quote.
+
+```sh
+python tools/amber.py portrait.mp4 work/amber.mp4 --aspect both --audio soundtrack.m4a
+```
 
 ### Render Velvet Bloom
 
