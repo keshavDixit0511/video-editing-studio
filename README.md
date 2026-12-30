@@ -86,7 +86,7 @@ The example skips extra graphics and uses the optional `hd-copy` export profile 
 
 - [Shukrana](templates/shukrana) applies ivory and gold captions, light leaks and floating highlights to a pre-cut vertical reel. Select it explicitly for a reflective story.
 - [Shukrana Motion Edition](templates/shukrana-motion) keeps the captions and particles, with an ungraded diagonal opening, zooms, white dissolves and a split-panel reveal.
-- [Shukrana Carousel Edition](templates/shukrana-carousel) pairs oversized masked titles with seven moving photo cards sampled from the input reel.
+- [Shukrana Carousel Edition](templates/shukrana-carousel) pairs oversized masked titles with seven moving photo cards automatically placed clear of detected faces and captions.
 - [Six visual references](templates/six) includes Street Letter, Silver Echo, Street Type, Amber Burn, Lunar Pair and Velvet Close. Run `python tools/reference_pack.py clip.mp4` to rank these six by visual similarity.
 
 ### Render Shukrana

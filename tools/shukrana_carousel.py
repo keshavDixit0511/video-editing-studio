@@ -11,6 +11,7 @@ from v3.scan import ROOT
 from v3.layers import Matte
 from v3.render import composite
 from creative import transform
+from carousel_layout import analyze
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input")
@@ -89,7 +90,7 @@ v.release()
 def album(b, t):
     u = (t - cfg["start"]) / (cfg["end"] - cfg["start"])
     fade = min(1, u * 10, (1 - u) * 10)
-    if fade <= 0:
+    if fade <= 0 or not card_scale:
         return
     pos = 5 * u - 0.098 * sin(10 * pi * u)
     for j in sorted(range(-2, 9), key=lambda j: -abs(j - pos)):
@@ -97,12 +98,14 @@ def album(b, t):
         if abs(dx) > 2:
             continue
         x = 540 + dx * 379
-        y = 1291 + 19 * min(1, dx**2) + 90 * (1 - fade)
-        m = cv.getRotationMatrix2D((185, 147), -5 * dx, 1.06 - 0.17 * min(1, dx**2))
+        y = 1291 + 19 * min(1, dx**2) + (0 if auto else 90 * (1 - fade))
+        m = cv.getRotationMatrix2D(
+            (185, 147), -5 * dx, card_scale * (1.06 - 0.17 * min(1, dx**2))
+        )
         m[:, 2] += [x - 185, y - 147 - 1050]
         layer = cv.warpAffine(cards[j % 7], m, (1080, 460))
         layer[:, :, 3] = (layer[:, :, 3] * fade).astype("uint8")
-        region = b[cfg["center_y"] - 241 : cfg["center_y"] + 219]
+        region = b[center - 241 : center + 219]
         shadow = cv.GaussianBlur(
             cv.warpAffine(
                 layer[:, :, 3], np.float32([[1, 0, 0], [0, 1, 9]]), (1080, 460)
@@ -184,7 +187,7 @@ def shot(b, ctx):
         x = int(300 * (t - 5.08) / 1.3)
         a = sin(pi * (t - 5.08) / 1.3) ** 2
         b = cv.addWeighted(b, 1 - 0.94 * a, fire[:, x : x + 1080], a, 0)
-    if cfg["start"] < t < cfg["end"]:
+    if "bounds" not in ctx and cfg["start"] < t < cfg["end"]:
         album(b, t)
     occ = None
 
@@ -203,6 +206,9 @@ def shot(b, ctx):
         q = max(0, d)
         roi = b[r : a + len(l), q : d + l.shape[1]]
         l = l[r - a : r - a + len(roi), q - d : q - d + roi.shape[1]]
+        if "bounds" in ctx:
+            ctx["bounds"].append((r, r + len(l)))
+            return
         alpha = u
         if back:
             if occ is None:
@@ -248,11 +254,15 @@ def shot(b, ctx):
     elif t >= 41.2:
         line(cfg["text"][25], 348, 1004, 432, R, A, 41.2, True)
         line(cfg["text"][26], 211, 112, 112, W, "e", 41.5)
-    if i > 1058:
+    if i > 1058 and "bounds" not in ctx:
         b = cv.convertScaleAbs(b, alpha=(1079 - i) / 21)
     return b
 
 
+auto = cfg.get("auto_place", True)
+center, card_scale = (
+    analyze(args.input, cfg, shot, ROOT) if auto else (cfg["center_y"], 1)
+)
 if args.preview is not None:
     v = cv.VideoCapture(args.input)
     if not cv.imwrite(
