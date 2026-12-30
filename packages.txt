@@ -104,3 +104,5 @@ yt-dlp==2026.12.12
 
 playwright==1.66.1
 greenlet==3.5.6
+opentimelineio==0.18.1
+otio-fcp-adapter==1.0.0

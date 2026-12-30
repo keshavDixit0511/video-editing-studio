@@ -1,4 +1,8 @@
-# Video Editing Studio 2.0
+# Video Editing Studio 3.0
+
+[Studio 3 guide](templates/v3/README.md) · [Test results](templates/v3/BENCHMARK.md) · [CLI](tools/studio3.py)
+
+Build an editable timeline from reference footage, mix timing, motion and lettering from different clips, and export a preview or an editing handoff. The existing Studio 2 tools and templates remain available.
 
 [194 creative presets](templates/creative/README.md) · [Watch the catalog](templates/creative/preview.mp4) · [Preset IDs](templates/creative/INDEX.md)
 
