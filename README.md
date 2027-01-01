@@ -1,4 +1,21 @@
-# Video Editing Studio 3.0
+# Video Editing Studio 4.0
+
+[Studio 4 guide](templates/v4/README.md) · [Test results](templates/v4/BENCHMARK.md) · [Command line](tools/studio4.py) · [Six reference styles](templates/v4/styles)
+
+**Start with a reference video or one of six built-in styles.** Studio chooses source shots, transfers motion and colour, and gives you a local timeline for adjusting the cut. Review the result, compare three variations and export an MP4. The previous tools remain available.
+
+After [base setup](#setup-on-linux-x86-64), run the following from the repository root. The first three scripts install local models. Use an unused project filename.
+
+```bash
+source ./activate
+bash tools/setup-vision.sh
+bash tools/setup-v3.sh
+bash tools/setup-v4.sh
+python tools/studio4.py plan work/story.json street-letter raw.mp4 --words "On the road" "Home again"
+python tools/studio4.py edit work/story.json
+```
+
+## Studio 3 and earlier
 
 [Studio 3 guide](templates/v3/README.md) · [Test results](templates/v3/BENCHMARK.md) · [CLI](tools/studio3.py)
 
