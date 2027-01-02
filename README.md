@@ -15,6 +15,10 @@ python tools/studio4.py plan work/story.json street-letter raw.mp4 --words "On t
 python tools/studio4.py edit work/story.json
 ```
 
+### Signal Type for talking-head reels
+
+[Signal Type](templates/v4/signal-type/TEMPLATE.md) rebuilds a speaker's face tiles, behind-body titles, curved captions, focus transitions and logo cards from a new vertical take. Edit the [script and timing](templates/v4/signal-type/copy.json) and render with `python tools/studio4.py signal speaker.mp4 work/pitch --copy work/my-script.json --render`. Use the Studio 4 installation above.
+
 ## Studio 3 and earlier
 
 [Studio 3 guide](templates/v3/README.md) · [Test results](templates/v3/BENCHMARK.md) · [CLI](tools/studio3.py)

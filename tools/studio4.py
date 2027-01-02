@@ -11,6 +11,20 @@ from v4 import analysis, director, editor, render, review
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     cmd = ap.add_subparsers(dest="action", required=True)
+    signal = cmd.add_parser(
+        "signal", help="Build a tracked Signal Type HyperFrames project"
+    )
+    signal.add_argument("input", type=Path)
+    signal.add_argument("output", type=Path)
+    signal.add_argument("--copy", type=Path, help="Edited Signal Type copy.json")
+    signal.add_argument(
+        "--width", type=int, choices=[360, 540, 720, 1080], default=1080
+    )
+    signal.add_argument("--mute", action="store_true")
+    signal.add_argument(
+        "--loop", action="store_true", help="Repeat short material for tests"
+    )
+    signal.add_argument("--render", action="store_true")
     extract = cmd.add_parser("extract")
     extract.add_argument("reference")
     extract.add_argument("output", type=Path)
@@ -47,6 +61,10 @@ def main():
         ap.error("Choose a new output path")
     if args.action in ("plan", "extract", "review") and args.output.suffix != ".json":
         ap.error("Use a JSON output")
+    if args.action == "signal":
+        from v4.signal import build
+
+        return build(args)
     if args.action == "extract":
         return save(args.output, analysis.extract(args.reference))
     if args.action == "plan":

@@ -31,6 +31,16 @@ Open the loopback URL printed by the editor on the machine running Studio. Keep 
 
 **Review & refine** tries a second layout and keeps the better score in the editor. Save explicitly to write the current timeline to the open JSON. **Undo** is session-local. **Export MP4** writes a new file beside the project. Like and Dislike record local preferences immediately. Stop the editor with Ctrl+C.
 
+## Signal Type for a single speaker
+
+Use the [Signal Type template](signal-type/TEMPLATE.md) for the 13-scene kinetic typography reel. It generates a separate HyperFrames folder through the `signal` command. Rebuild the folder for each take so the speaker's masks and face fragments match.
+
+```sh
+mkdir -p work
+cp templates/v4/signal-type/copy.json work/my-script.json
+python tools/studio4.py signal speaker.mp4 work/pitch --copy work/my-script.json --render
+```
+
 ## Choose an editing approach
 
 | Mode | Decisions |

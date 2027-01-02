@@ -1,0 +1,62 @@
+{
+  "frames": [0, 26, 68, 160, 257, 286, 380, 424, 518, 578, 689, 786, 867, 974],
+  "accent": "#ff9d00",
+  "highlight": "#ffdf44",
+  "ink": "#fffdfb",
+  "handle": "@YOURSTUDIO",
+  "brand": "Studio",
+  "suffix": "VISUALS",
+  "mark": "",
+  "logos": ["", "", "", ""],
+  "words": {
+    "hook": ["So", "I’m", "gonna"],
+    "eyes": ["look", "into", "your", "EYES", "when I say this"],
+    "care": [
+      "nobody",
+      "cares",
+      "about",
+      "your",
+      "Brand",
+      "until it actually",
+      "stands out"
+    ],
+    "offer": [
+      "you",
+      "can",
+      "have",
+      "the",
+      "best",
+      "PRODUCTS",
+      "SERVICES",
+      "But not",
+      "showing it off"
+    ],
+    "fold": ["Will get", "you", "nowhere"],
+    "orbit": ["we at", "YOUR STUDIO", "make", "sure", "your", "BRAND"],
+    "beam": ["visible to the right audience"],
+    "growth": [
+      "gets",
+      "the",
+      "right",
+      "RECOGNITION",
+      "gets",
+      "your",
+      "BUSINESS",
+      "rolling"
+    ],
+    "trust": ["we", "are", "trusted", "by the", "BIGGEST", "BRANDS"],
+    "cards": ["Studio One", "NORTH", "The Gallery", "FOUNDRY"],
+    "cta": [
+      "so,",
+      "why",
+      "wait?",
+      "DM US",
+      "let’s",
+      "get",
+      "your",
+      "brand",
+      "rolling"
+    ],
+    "motto": ["BIG", "IDEAS.", "BIGGER", "EXECUTION."]
+  }
+}
